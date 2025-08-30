@@ -1,0 +1,41 @@
+<section>
+  <h1>{{tournament.name}}</h1>
+  <br>
+  <div class="details_tournament">
+  <ul >
+    <li>
+<img class="imageTournament" src="{{tournament.banner_image_path}}" alt="">
+</li>
+<li>
+  Createur : {{tournament.name_creator}}</li>
+  <li>
+  Date du tournoi : {{tournament.date_tournament}}
+  </li>
+  <li>
+  Nombre de participants MAX : {{tournament.nb_max_participants}}
+  </li>
+  <li>
+    Nombre de personnes déjà inscrit : {{currentParticipant.nombreP}}
+  </li>
+</ul>
+</div>
+
+{{#if session.user}}
+{{#if conditionsTour}}
+<form class="registerTournament" action="/tournaments/register" method="post">
+ <input type="submit" value="s'inscrire" >
+<input type="hidden" name="tournament_id" value="{{tournament.tournament_id}}">       
+</form>
+
+{{else}}
+{{#if unregister}}
+ <form action="/tournaments/unregister" method="post" class="registerTournament">
+<input type="submit" value="se desinscrire" >
+<input type="hidden" name="tournament_id" value="{{tournament.tournament_id}}">  
+</form>
+{{/if}}
+{{/if}}
+{{/if}}
+  <br>
+  <br>
+</section>

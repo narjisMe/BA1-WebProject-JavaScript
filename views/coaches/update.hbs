@@ -1,0 +1,9 @@
+
+<section class="update-coach-bio">
+    <h1>Mise à Jour de la Biographie et de la Photo</h1>
+    <form action="/coaches/updateBio" method="post" enctype="multipart/form-data">
+        <textarea name="biography" placeholder="Votre nouvelle biographie...">{{coach.biography}}</textarea>
+        <input type="file" name="profilePicture" accept="image/*"> 
+        <input type="submit" value="Mettre à Jour">
+    </form>
+</section>

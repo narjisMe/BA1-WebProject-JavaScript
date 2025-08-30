@@ -1,0 +1,22 @@
+<section>
+    <h1>Se connecter</h1>
+
+    <form method="post" action="/users/login">
+        <div>
+            <label for="email">Email : </label>
+            <input type="text" name="email" />
+        </div>
+        <div>
+            <label>Mot de passe : </label>
+            <input type="password" name="password" />
+        </div>
+        <div>
+            <input type="submit" value="Se connecter">
+        </div>
+    </form>
+</section>
+{{#if error}}
+<section>
+    <p>{{error}}</p>
+</section>
+{{/if}}

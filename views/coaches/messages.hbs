@@ -1,0 +1,44 @@
+<section>
+    {{#if session.coach}}
+        <h1>Vos messages</h1>
+        {{#each messages}}
+            <div class="message">
+                <p>Expéditeur: {{sender_firstname}} {{sender_surname}}</p>
+                <p>Date d'envoi: {{date_hour_message}}</p>
+                <p>{{message_text}}</p>
+                {{#if response_text}}
+                    <p>Réponse du Coach: {{response_text}}</p>
+                {{else}}
+                    <form action="/messages/reply" method="post">
+                        <input type="hidden" name="messageId" value="{{message_id}}">
+                        <textarea name="replyText" placeholder="Répondre au message..."></textarea>
+                        <input type="submit" value="Envoyer">
+                    </form>
+                    <br>
+                {{/if}}
+            </div>
+        {{/each}}
+    {{else}}
+       <h1>Vos messages et les réponses</h1>
+        {{#if messagesSent}}
+            {{#each messagesSent}}
+                <div class="message">
+                    <!-- Contenu du message envoyé par l'utilisateur -->
+                    <p>Destinataire: {{receiver_firstname}} {{receiver_surname}}</p>
+                    <p>Date d'envoi: {{date_hour_message}}</p>
+                    <p>{{message_text}}</p>
+                    {{#if response_text}}
+                        <!-- Afficher la réponse du coach s'il y en a une -->
+                        <p>Réponse du Coach: {{response_text}}</p>
+                    {{else}}
+                        <p>Le coach n'a pas encore répondu.</p>
+                    {{/if}}
+                    <br>
+                </div>
+            {{/each}}
+        {{else}}
+            <p>Aucun message à afficher.</p>
+        {{/if}}
+
+    {{/if}}
+</section>

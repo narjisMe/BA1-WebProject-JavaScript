@@ -1,0 +1,49 @@
+<section class="details-coach"><h1>Détails de l'entraîneur</h1>
+
+
+    <table>
+        <tr>
+            
+            <th>Prénom</th>
+            <th>Nom</th>
+            <th>Email</th>
+            <th>Biographie</th>
+            <th>Photo</th>
+        </tr>
+        <tr>
+            
+            <td>{{coach.firstname}}</td>
+            <td>{{coach.surname}}</td>
+            <td>{{coach.email}}</td>
+            <td>{{coach.biography}}</td>
+            
+             <td><img src="{{coach.picture_path}}" alt="Photo de l'entraîneur"></td>
+        </tr>
+    </table>
+
+    
+    {{#if session.coach }}
+          {{#if isCurrentCoach }}
+            
+                <a href="/coaches/updateBio?user_id={{coach.user_id}}" class="update-button">Mise à Jour de la Bio</a>
+            
+          {{/if}}
+
+        {{else}}
+        
+        {{#if session.user }}
+
+        <h2>Contactez l'entraîneur</h2>
+        <form action="/coaches/send" method="post">
+        <input type="hidden" name="senderId" value="{{session.user.user_id}}">
+        <input type="hidden" name="receiverId" value="{{coach.user_id}}">
+        <textarea name="messageText" placeholder="Votre message au coach..."></textarea>
+        <input type="submit" value="Envoyer">
+        </form>
+
+        {{/if}}
+        
+    {{/if}}
+
+    
+</section>

@@ -1,0 +1,42 @@
+<section>
+    <h1>Inscription</h1>
+
+    <form method="post" action="/users/create">
+        <div>
+            <label for="firstname">Prenom : </label>
+            <input type="text" name="firstname"  />
+        </div>
+        <div>
+            <label for="surname"> Nom de famille : </label>
+            <input type="text" name="surname"  />
+        </div>
+        <div>
+            <label for="email">Email: </label>
+            <input type="email" name="email" />
+        </div>
+        <div>
+            <label for="password">Mot de passe : </label>
+            <input type="password" name="password" />
+        </div>
+       <div>
+        
+            <label for="confirmPassword">Confirmation du mot de passe : </label>
+            <input type="password" name="confirmPassword" />
+        </div>
+        <input type="hidden" name="status">
+        <div>
+            <input type="submit" value="S'inscrire">
+        </div>
+    </form>
+</section>
+
+{{#if errors}}
+<section>
+    <h3> les erreurs :</h3>
+    
+        {{#each errors}}
+    {{this}}
+        {{/each}} 
+       
+</section>
+{{/if}}

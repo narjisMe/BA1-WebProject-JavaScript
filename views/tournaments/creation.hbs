@@ -1,0 +1,27 @@
+<section>
+<h1>Création de tournois</h1>
+<form method="post" action="/tournaments/add" enctype="multipart/form-data">
+
+<div>
+   <label> Nom de tournoi :</label>
+   <input type="text"name="name" required>
+</div>
+
+<div>
+    <label> Nombre de participants MAX :</label>
+    <input type="number" name="nb_max_participants" min="2" required>
+</div>
+
+<div>
+<label> Date du déroulement du tournoi :</label>
+<input type="date" name="date_tournament" min="{{todayString}}"  required/>
+</div>
+
+<div>
+    <label> Image du bannière du Tournoi : </label>
+    <input type="file" name="image_tournament" required>
+</div>
+
+<input type="submit" value="Ajout du tournoi">
+</form>
+</section>

@@ -1,0 +1,41 @@
+{{#if court}}
+<section class="update_court">
+    <h1>Mettre à jour un court</h1>
+    <form action="/courts/update" method="post">
+        <div>
+            <label>Nom du court : </label>
+            <input type="text" value="{{court.name}}" name="name">
+        </div>
+
+        <div>
+            <label>Type de sol : </label>
+            <select name="flooring_type" required>
+                <option {{#if (eq "terre battue" )}} selected {{/if}} value="terre battue">terre battue</option>
+                <option {{#if (eq "herbe" )}} selected {{/if}} value="herbe"> herbe</option>
+
+                <option {{#if (eq "synthétique" )}} selected {{/if}} value="synthétique">synthétique</option>
+            </select>
+        </div>
+
+        <div>
+            <label>Emplacement : </label>
+            <input type="text" value="{{court.location}}" name="location" required>
+    
+        </div>
+        <div>
+                    <label>image :</label>
+
+                    <input type="file" name="picture_path" src=" {{court.picture_path}}">
+                </div>
+
+        <input type="hidden" value="{{court.tennis_court_id}}" name="tennis_court_id">
+
+        <input type="submit" value="Mettre à jour">
+    </form>
+</section>
+{{else}}
+<h1>le terrain n'existe pas</h1>
+{{#if errors}}
+<p>{{errors}}</p>
+{{/if}}
+{{/if}}

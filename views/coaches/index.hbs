@@ -1,0 +1,21 @@
+<section>
+    <h1>Liste de coachs</h1>
+    <table>
+        <thead>
+            <tr>
+                <th>Nom</th>
+                <th>Prénom</th>
+                <th>Email</th>
+            </tr>
+        </thead>
+        <tbody>
+            {{#each users}}
+            <tr>
+                <td><a href="/coaches/details?user_id={{this.user_id}}">{{this.surname}}</a></td>
+                <td>{{this.firstname}}</td>
+                <td>{{this.email}}</td>
+            </tr>
+            {{/each}}
+        </tbody>
+    </table>
+</section>

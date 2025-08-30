@@ -1,0 +1,25 @@
+<section class="details_court">
+
+
+    <br>Court : {{court.name}}
+
+
+    <br class="floor_type">Type de sol : {{court.flooring_type}}
+
+    <img src="{{court.picture_path}}">
+
+    <br> Emplacement : {{court.location}}
+
+
+    {{#if session.user}}
+    <h1>Réserver</h1>
+    <form action="/courts/book" method="post">
+        <input type="hidden" name="courtIdParm" value="{{court.tennis_court_id}}" required>
+        <input type="hidden" name="userId" value="{{session.user.user_id}}" required>
+        <input type="date" name="date" required min="{{todayString}}" max="{{endDateString}}">
+        <input type="submit" value="Réserver">
+    </form>
+
+
+    {{/if}}
+</section>

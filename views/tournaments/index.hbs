@@ -1,0 +1,25 @@
+
+    
+
+<h1>Liste des tournois</h1>
+<table>
+{{#each tournamentList}}
+
+<tr><th>Nom :</th>
+
+ <th><a href="/tournaments/details?id={{this.tournament_id}}"> {{this.name}}</a></th>
+</tr>
+<tr>
+<td>
+Nombre de participants MAX :</td><td>
+   {{this.nb_max_participants}}</td>
+</tr>
+<tr>
+    <td>
+Date :</td> <td>{{this.date_tournament}}</td>
+</tr>
+{{/each}}
+
+    </table>
+<br> 
+<br>

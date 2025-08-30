@@ -1,0 +1,30 @@
+<section>
+    <table>
+
+
+        <tr>
+            <th>Nom</th>
+            <th>Les réservations</th>
+        </tr>
+        {{#each booking}}
+        <tr>
+            <td>
+                {{this.name}}
+            </td>
+            <td>
+                {{this.date_booking}}
+
+            </td>
+            <td>
+                <form action="/courts/unbook" method="post">
+                    <input type="hidden" name="date" value="{{this.date_booking}}">
+                    <input type="hidden" name="courtIdParm" value="{{this.tennis_court_id}}">
+                    <button type="submit">supprimer</button>
+                </form>
+            </td>
+        </tr>
+        {{/each}}
+
+
+    </table>
+</section>

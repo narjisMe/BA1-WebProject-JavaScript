@@ -1,0 +1,25 @@
+<section >
+    <h1>Accueil</h1>
+<body>
+    <div class="club-description">
+        <h1>Club de Tennis Excellence</h1>
+        <p>Bienvenue au Club de Tennis Vinci Court, où l'amour du tennis rencontre la passion pour la compétition. Notre club offre des installations de premier ordre et un environnement accueillant pour les joueurs de tous niveaux.</p>
+    </div>
+   
+        
+    
+    <div class="statistics">
+        <h2>Statistiques du Club</h2>
+        <ul> {{#each nbrTournament}}
+            <li>Nombre de tournois à venir: {{this.nombre_de_tournoi}}</li>{{/each}}
+            {{#each nbrCourt}}
+            <li>Nombre de réservations de courts à venir: {{this.nombre_de_reservation}}</li>{{/each}}
+            {{#each nbrMessage}}
+                
+           
+            <li>Nombre de messages envoyés la semaine dernière:{{this.nombre_messages_envoyes}}</li> {{/each}}
+        </ul>
+    </div>
+
+</body>
+</section>

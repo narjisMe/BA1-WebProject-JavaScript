@@ -1,0 +1,33 @@
+<h1>Liste des courts</h1>
+<section>
+
+    <table>
+        <tr>
+            <th>nom du courts</th>
+            <th>type de sol</th>
+            {{#if session.coach}}
+            <th>Actions</th>
+            {{/if}}
+
+        </tr>
+
+        {{#each courtsList}}
+        <tr>
+            <td><a href="http://localhost:3000/courts/details?id={{this.tennis_court_id}}"> {{this.name}} </a></td>
+            <td>{{this.flooring_type}} </td>
+
+            {{#if ../session.coach}}
+            <td>
+                <form action="/courts/update" method="get">
+                    <input type="hidden" value="{{tennis_court_id}}" name="id">
+
+                    <input type="submit" value="Mettre à jour">
+                </form>
+            </td>
+            {{/if}}
+
+        </tr>
+        {{/each}}
+
+    </table>
+</section>
