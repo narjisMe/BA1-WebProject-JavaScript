@@ -1,43 +1,62 @@
-# Projet web 2024 - Groupe XX
+# Tennis Tournament Management
 
-Ce repository GitHub reprend le boilerplate du code de votre projet web, ou la base à partir de laquelle vous allez déveloper.
+A web application developed as part of a first-year web development project.
 
-## Apprentissage de Git et GitHub
+The application was created to manage school tennis tournaments. It allows users to interact with tournament-related information through a web interface.
 
-Suivez le document proposé sur moodle pour apprendre à utiliser Git et GitHub durant votre projet.
+This was an academic project developed collaboratively by a team of three students.
 
-## Installation du projet
+## Running the project
 
-Si ce n'est pas encore fait, renommez l'un de fichiers `bd_install-french.sql` ou `db_install-english.sql` en `db_install.sql`, selon la langue que vous avez choisie pour l'interface de votre site web.
+First, rename one of the database installation files depending on the language you want to use:
 
-Lancez ensuite le script qui va créer le fichier de base de données et installer les dépendances de l'application. Commencez par ouvrir un terminal. Attention, il faut utiliser le terminal Git Bash sur Windows, au lieu de cmd ou de PowerShell.
+```text
+bd_install-french.sql
+```
 
-Si vous êtes sur windows, lancez la commande :
+or
 
-```sh
+```text
+db_install-english.sql
+```
+
+to:
+
+```text
+db_install.sql
+```
+
+Then install the project.
+
+### Windows
+
+```bash
 bash install-windows.sh
 ```
 
-Si vous êtes sur macOS ou linux, lancez la commande :
+### macOS / Linux
 
-```sh
+```bash
 bash install-unix.sh
 ```
 
-## Lancer le projet
+Once the installation is complete, start the application with:
 
-Une fois que le projet est préparé tel qu'expliqué dans la section précédente, vous pouvez le lancer avec la commande suivante :
-
-```sh
+```bash
 npm start
 ```
 
-## Préparation de la soumission
+## Technologies
 
-Lorsque vous voudrez soumettre votre projet, utilisez la commande suivante dans un terminal (Git Bash et pas cmd ou PowerShell sur Windows) ouvert à la racine du projet :
+- JavaScript
+- Node.js
+- SQL
+- HTML
+- CSS
+- Git
 
-```bash
-bash prepare_submission.sh
-```
+## Team project
 
-Si votre projet est fonctionnel, cette commande crée un fichier `project_group_XX_FRISTNAME_LASTNAME.zip`. Autrement, la commande affiche une erreur dans le terminal.
+This application was developed by a team of three students as part of a first-year web development course.
+
+The repository was later uploaded to GitHub and does not contain the original Git history from the collaborative development.
